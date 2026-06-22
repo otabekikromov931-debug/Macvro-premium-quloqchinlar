@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioStore - Premium Quloqchinlar</title>
+    <style>
+        /* Umumiy uslublar */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; }
+        body { background-color: #ffffff; color: #1d1d1f; line-height: 1.5; }
+        a { text-decoration: none; color: inherit; cursor: pointer; }
+        
+        /* Sahifalarni almashtirish mexanizmi */
+        .page { display: none; animation: fadeIn 0.3s; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Header */
+        header { display: flex; justify-content: space-between; padding: 20px 50px; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; background: #fff; z-index: 100; }
+        .logo { font-size: 24px; font-weight: bold; cursor: pointer; }
+        nav { display: flex; gap: 20px; align-items: center; }
+        nav a { font-weight: 500; font-size: 15px; transition: color 0.2s; }
+        nav a:hover { color: #0071e3; }
+
+        /* Tugmalar */
+        .btn-black { display: inline-block; background-color: #000; color: #fff; padding: 12px 24px; border-radius: 8px; font-size: 15px; font-weight: 500; text-align: center; border: none; cursor: pointer; }
+        .btn-black:hover { background-color: #333; }
+        .btn-outline { border: 1px solid #d2d2d7; padding: 12px 24px; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; background: transparent; }
+
+        /* 1. BOSH SAHIFA USLUBLARI */
+        .hero { text-align: center; padding: 100px 20px; background: #fbfbfd; }
+        .hero h1 { font-size: 48px; margin-bottom: 15px; letter-spacing: -1px; }
+        .hero p { font-size: 18px; color: #666; margin-bottom: 30px; }
+
+        /* 2. KATALOG USLUBLARI */
+        .container { display: flex; padding: 40px 50px; gap: 40px; }
+        .sidebar { width: 250px; flex-shrink: 0; }
+        .filter-title { font-weight: bold; margin-bottom: 15px; border-bottom: 1px solid #eaeaea; padding-bottom: 10px; }
+        .filter-list li { margin-bottom: 12px; list-style: none; font-size: 14px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 30px; width: 100%; }
+        .card { padding: 20px; border: 1px solid #eaeaea; border-radius: 12px; text-align: center; cursor: pointer; transition: 0.2s; position: relative; }
+        .card:hover { border-color: #000; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .card img { width: 100%; height: 180px; object-fit: contain; margin: 15px 0; }
+        .badge { position: absolute; top: 15px; left: 15px; background: #f5f5f7; font-size: 11px; padding: 4px 8px; border-radius: 4px; font-weight: 600; }
+
+        /* 3. MAHSULOT SAHIFASI USLUBLARI */
+        .product-container { display: flex; padding: 50px; gap: 60px; max-width: 1200px; margin: auto; }
+        .product-gallery { flex: 1; text-align: center; }
+        .main-image { width: 100%; max-width: 500px; height: 500px; object-fit: contain; background: #fbfbfd; border-radius: 20px; padding: 20px; }
+        .product-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .product-info h1 { font-size: 40px; margin-bottom: 10px; }
+        .product-info .price { font-size: 32px; font-weight: 600; margin-bottom: 20px; }
+        .installment-box { background: #f5f5f7; padding: 20px; border-radius: 12px; margin-bottom: 30px; }
+        .actions { display: flex; gap: 15px; margin-bottom: 30px; }
+        
+        /* 4. SOLISHTIRISH USLUBLARI */
+        .compare-table { display: grid; grid-template-columns: 200px 1fr 1fr; border-top: 1px solid #eaeaea; max-width: 1200px; margin: 0 auto; }
+        .row { display: contents; }
+        .cell { padding: 20px; border-bottom: 1px solid #eaeaea; }
+        .sticky-header { position: sticky; top: 70px; background: #fff; z-index: 10; border-bottom: 2px solid #000; }
+        .feature-title { font-weight: 600; color: #666; }
+        .product-header { text-align: center; }
+        .product-header img { width: 120px; height: 120px; object-fit: contain; }
+
+        /* 5. SAVAT USLUBLARI */
+        .checkout-container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: flex; gap: 40px; align-items: flex-start; }
+        .left-column { flex: 2; display: flex; flex-direction: column; gap: 25px; }
+        .box { background: #fff; padding: 30px; border-radius: 16px; border: 1px solid #eaeaea; }
+        .cart-item { display: flex; align-items: center; gap: 20px; }
+        .cart-item img { width: 80px; height: 80px; background: #f5f5f7; border-radius: 8px; padding: 5px; }
+        .input-row { display: flex; gap: 15px; margin-bottom: 15px; }
+        .input-row > div { flex: 1; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #d2d2d7; border-radius: 8px; font-size: 15px; outline: none; margin-top: 5px; }
+        input:focus { border-color: #0071e3; }
+        .right-column { flex: 1; position: sticky; top: 90px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="go('home')">AudioStore.uz</div>
+        <nav>
+            <a onclick="go('catalog')">Katalog</a>
+            <a onclick="go('compare')">Solishtirish <span style="background:#f5f5f7; padding:2px 6px; border-radius:10px; font-size:12px;">2</span></a>
+            <a onclick="go('cart')">Savat <span style="background:#000; color:#fff; padding:2px 6px; border-radius:10px; font-size:12px;">1</span></a>
+        </nav>
+    </header>
+
+    <div id="home" class="page active">
+        <section class="hero">
+            <h1>Ovozni his eting.</h1>
+            <p>Premium quloqchinlarni muddatli to'lov va bepul yetkazib berish bilan xarid qiling.</p>
+            <button class="btn-black" onclick="go('catalog')">Katalogni ko'rish</button>
+        </section>
+        <div class="container" style="justify-content: center; padding-top: 0;">
+            <img src="https://via.placeholder.com/800x400/fbfbfd/000000?text=Eng+yangi+kolleksiya" alt="Banner" style="border-radius: 20px; width: 100%; max-width: 1000px; margin-top: 40px;">
+        </div>
+    </div>
+
+    <div id="catalog" class="page">
+        <div class="container">
+            <aside class="sidebar">
+                <div class="filter-title">Brendlar</div>
+                <ul class="filter-list">
+                    <li><label><input type="checkbox" checked> Apple</label></li>
+                    <li><label><input type="checkbox" checked> Sony</label></li>
+                    <li><label><input type="checkbox" checked> Sennheiser</label></li>
+                    <li><label><input type="checkbox"> Bose</label></li>
+                </ul>
+            </aside>
+            <main class="products-grid">
+                <div class="card" onclick="go('product')">
+                    <span class="badge">Premium</span>
+                    <img src="https://via.placeholder.com/200/ffffff/000000?text=AirPods+Max+2" alt="AirPods Max 2">
+                    <div style="font-size: 12px; color: #888;">Apple</div>
+                    <h2 style="font-size: 16px; margin: 8px 0;">AirPods Max 2</h2>
+                    <p style="font-weight: bold;">7 500 000 so'm</p>
+                </div>
+                <div class="card" onclick="go('product')">
+                    <span class="badge">ANC</span>
+                    <img src="https://via.placeholder.com/200/ffffff/000000?text=Sony+XM6" alt="Sony WH-1000XM6">
+                    <div style="font-size: 12px; color: #888;">Sony</div>
+                    <h2 style="font-size: 16px; margin: 8px 0;">WH-1000XM6</h2>
+                    <p style="font-weight: bold;">5 200 000 so'm</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Pro</span>
+                    <img src="https://via.placeholder.com/200/ffffff/000000?text=Sennheiser+HD" alt="Sennheiser">
+                    <div style="font-size: 12px; color: #888;">Sennheiser</div>
+                    <h2 style="font-size: 16px; margin: 8px 0;">HD 800S</h2>
+                    <p style="font-weight: bold;">18 000 000 so'm</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="product" class="page">
+        <div class="product-container">
+            <div class="product-gallery">
+                <img src="https://via.placeholder.com/500/fbfbfd/000000?text=AirPods+Max+2" alt="AirPods Max 2" class="main-image">
+            </div>
+            <div class="product-info">
+                <div style="color: #888; text-transform: uppercase;">Apple</div>
+                <h1>AirPods Max 2</h1>
+                <div class="price">7 500 000 so'm</div>
+                <div class="installment-box">
+                    <strong>Muddatli to'lov:</strong> <span style="color:#0071e3; font-size: 18px; margin-left: 10px;">750 000 so'mdan / 12 oy</span>
+                </div>
+                <div class="actions">
+                    <button class="btn-black" style="flex: 2;" onclick="go('cart')">Savatga qo'shish</button>
+                    <button class="btn-outline" style="flex: 1;" onclick="go('compare')">Solishtirish ⚖️</button>
+                </div>
+                <p style="color: #666; font-size: 14px;"><strong>Xususiyatlari:</strong> H2 chip, Spatial Audio, IP54 suvga chidamlilik, 30 soatgacha batareya.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="compare" class="page">
+        <h1 style="text-align: center; margin: 40px 0;">Modellarni solishtirish</h1>
+        <div class="compare-table">
+            <div class="row sticky-header">
+                <div class="cell" style="border:none;"></div>
+                <div class="cell product-header" style="border:none;">
+                    <img src="https://via.placeholder.com/120/ffffff/000000?text=AirPods" alt="AirPods">
+                    <h3>AirPods Max 2</h3>
+                    <button class="btn-black" style="padding: 8px 16px; margin-top: 10px;" onclick="go('cart')">Savatga</button>
+                </div>
+                <div class="cell product-header" style="border:none;">
+                    <img src="https://via.placeholder.com/120/ffffff/000000?text=Sony" alt="Sony">
+                    <h3>WH-1000XM6</h3>
+                    <button class="btn-black" style="padding: 8px 16px; margin-top: 10px;" onclick="go('cart')">Savatga</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="cell feature-title">Ovoz sifati</div>
+                <div class="cell">H2 chip, Spatial Audio</div>
+                <div class="cell">Hi-Res Audio, LDAC</div>
+            </div>
+            <div class="row">
+                <div class="cell feature-title">Shovqinni to'sish</div>
+                <div class="cell">2x kuchaytirilgan ANC</div>
+                <div class="cell">Avto-optimallashadigan ANC</div>
+            </div>
+            <div class="row">
+                <div class="cell feature-title">Pluslari (+)</div>
+                <div class="cell" style="color: #2e7d32;">Apple ekotizimi, Premium dizayn</div>
+                <div class="cell" style="color: #2e7d32;">Yengil, Ilova sozlamalari</div>
+            </div>
+        </div>
+        <div style="height: 100px;"></div>
+    </div>
+
+    <div id="cart" class="page">
+        <div class="checkout-container">
+            <div class="left-column">
+                <div class="box">
+                    <h2 style="margin-bottom: 20px;">Savatdagi mahsulotlar</h2>
+                    <div class="cart-item">
+                        <img src="https://via.placeholder.com/80/ffffff/000000?text=Max+2" alt="Max">
+                        <div style="flex:1;">
+                            <h3 style="font-size: 16px;">AirPods Max 2</h3>
+                            <p style="color: #666;">7 500 000 so'm</p>
+                        </div>
+                        <div style="border: 1px solid #eaeaea; padding: 5px 15px; border-radius: 8px;">1 ta</div>
+                    </div>
+                </div>
+                <div class="box">
+                    <h2 style="margin-bottom: 20px;">Qabul qiluvchi</h2>
+                    <div class="input-row">
+                        <div>
+                            <label style="font-size: 13px; color: #666;">Ism va familiya</label>
+                            <input type="text" placeholder="Ismingizni kiriting">
+                        </div>
+                        <div>
+                            <label style="font-size: 13px; color: #666;">Telefon raqami</label>
+                            <input type="tel" value="+998 ">
+                        </div>
+                    </div>
+                    <div>
+                        <label style="font-size: 13px; color: #666;">Manzil</label>
+                        <input type="text" placeholder="Shahar, Tuman, Ko'cha">
+                    </div>
+                </div>
+            </div>
+            <div class="right-column">
+                <div class="box">
+                    <h2 style="margin-bottom: 20px;">Xulosa</h2>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Mahsulot:</span> <span>7 500 000 so'm</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid #eaeaea; padding-bottom: 20px;">
+                        <span>Dastavka:</span> <span style="color: #2e7d32;">Bepul</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: bold;">
+                        <span>Jami:</span> <span>7 500 000 so'm</span>
+                    </div>
+                    <button class="btn-black" style="width: 100%; margin-top: 20px;" onclick="alert('Buyurtmangiz qabul qilindi! Saytni test qilganingiz uchun rahmat.')">Buyurtma berish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function go(pageId) {
+            // Hamma sahifalarni yashirish
+            document.querySelectorAll('.page').forEach(function(page) {
+                page.classList.remove('active');
+            });
+            // Tanlangan sahifani ko'rsatish
+            document.getElementById(pageId).classList.add('active');
+            // Ekranni eng tepaga qaytarish
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>
